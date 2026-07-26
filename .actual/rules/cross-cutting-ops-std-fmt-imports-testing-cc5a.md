@@ -1,0 +1,33 @@
+# Standardize std::ops and std::fmt Imports for Testing Mock Infrastructure: Testing Modules Import
+
+These rules are ALWAYS ACTIVE for all testing modules within the mdtest crate and testing infrastructure that integrates with ruff_db diagnostic types, snapshot testing, and diagnostic rendering implementations.
+
+### Rules
+
+- **R-MDTEST-001** MUST: Testing modules MUST import `std::ops::Range` and `std::ops::Deref` when implementing diagnostic range manipulation or wrapper types.
+- **R-MDTEST-002** MUST: Testing modules MUST import `std::fmt::{Display, Write, Formatter}` together when implementing custom formatting for test diagnostics.
+- **R-MDTEST-003** SHOULD: Use `std::borrow::Cow` for diagnostic messages that may be either owned or borrowed to minimize allocations.
+- **R-MDTEST-004** MAY: Consider importing `std::backtrace::BacktraceStatus` in test failure paths for enhanced debugging information.
+
+### Verify
+
+```bash
+# Verify std::ops imports in testing modules
+grep -r 'use std::ops::{.*Range' crates/mdtest/src/ | wc -l
+
+# Verify std::fmt imports in testing modules
+grep -r 'use std::fmt::{.*Display' crates/mdtest/src/ | wc -l
+
+# Run clippy to detect missing or inconsistent imports
+cargo clippy --package mdtest -- -D warnings
+```
+
+**Accept when:**
+- All testing modules in mdtest crate (lib.rs, diagnostic.rs, parser.rs, matcher.rs) consistently import std::ops and std::fmt types according to the rules
+- Clippy passes without warnings related to unused imports or missing trait implementations
+- Diagnostic formatting and test result rendering functions correctly with standard trait implementations
+- No glob imports (use std::ops::*, use std::fmt::*) are present in testing modules
+
+<enforcement>
+Claude Code MUST NOT skip or defer verification. All testing modules must be audited for compliance with R-MDTEST-001 through R-MDTEST-004 before acceptance.
+</enforcement>
