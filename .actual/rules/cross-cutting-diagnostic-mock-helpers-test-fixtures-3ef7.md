@@ -1,0 +1,50 @@
+---
+version: 2
+name: cross-cutting-diagnostic-mock-helpers-test-fixtures-3ef7
+description: "Adoption of ruff_db SystemPathBuf for System Path Representation: Diagnostic Mock Helpers Test Fixtures Construct"
+metadata:
+  actual:
+    adr_id: 3ef76454-a29f-4a40-960a-ecfe35d8cac7
+    status: accepted
+    candidate_group_id: b4e2bc25-068c-433e-9572-2facf9700322
+    evidence:
+      source: deep
+  scope:
+    root: crates/ty_server
+    paths:
+      - src/document/**
+      - src/server/api/**
+---
+
+# Adoption of ruff_db SystemPathBuf for System Path Representation: Diagnostic Mock Helpers Test Fixtures Construct
+
+Scope: applies to `crates/ty_server/src/document/**`, `crates/ty_server/src/server/api/**`.
+
+These rules are ALWAYS ACTIVE for:
+- Language server modules handling document range calculations.
+- Diagnostic reporting and error publishing interfaces.
+- Subsystems interfacing with compiler database file and source abstractions.
+
+### Rules
+
+- **R-3EF76454-001** MAY: Diagnostic mock helpers and test fixtures MAY construct ruff_db::system::SystemPathBuf instances directly to simulate file system states in isolated test suites.
+
+### Verify
+
+- Discover and execute the project verification pipeline to confirm all module compilation and type check requirements are satisfied.
+- Execute the project test harness covering document range and diagnostic modules to verify path resolution behavior.
+
+**Accept when:**
+
+- The project build and verification pipeline succeeds without type errors or lint warnings regarding path abstractions.
+- All automated tests covering document range resolution and diagnostics pass with correct SystemPathBuf handling.
+
+<enforcement>
+Claude Code MUST NOT skip or defer verification.
+- Verified by: Automated static analysis and type checks within continuous integration pipelines.
+- Verified by: Peer code review verifying adherence to database path abstractions.
+- Violation handling: Static analysis failures during pipeline execution block merging.
+- Violation handling: Code review rejection with instructions to adopt ruff_db system path primitives.
+- Exception process: Submit an architecture variance proposal outlining why database-managed system path types cannot fulfill the subsystem requirements.
+- Exception process: Obtain approval from architecture maintainers before introducing external path types across database boundaries.
+</enforcement>
