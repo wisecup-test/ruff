@@ -1,0 +1,50 @@
+---
+version: 2
+name: cross-cutting-statement-formatters-coordinate-trailing-7c8a
+description: "ruff_formatter Library Adoption for Statement Syntax Formatting: Statement Formatters Coordinate Trailing Punctuation Through"
+metadata:
+  actual:
+    adr_id: 7c8a8e2c-d8ff-460b-a1b0-b278bf493693
+    status: accepted
+    candidate_group_id: bcd95099-8043-405e-b4bd-654df01761a8
+    evidence:
+      source: deep
+  scope:
+    root: crates/ruff_python_formatter
+    paths:
+      - src/statement/**
+---
+
+# ruff_formatter Library Adoption for Statement Syntax Formatting: Statement Formatters Coordinate Trailing Punctuation Through
+
+Scope: applies to `crates/ruff_python_formatter/src/statement/**`.
+
+These rules are ALWAYS ACTIVE for:
+- Implementation of formatting logic for all syntax tree statement variants.
+- Formatting suite components coordinating sequential statement layouts and vertical spacing.
+
+### Rules
+
+- **R-7C8A8E2C-001** SHOULD: Statement formatters SHOULD coordinate trailing punctuation through centralized statement helper utilities to preserve consistent semicolon behavior.
+
+### Verify
+
+- Discover the repository test runner from the build manifest and execute test suites targeting statement formatting components.
+- Discover and run the project code linter and type checker to verify compliance with formatter contract interfaces.
+
+**Accept when:**
+
+- All statement formatter components successfully compile against the resolved formatter library interfaces.
+- Formatting verification suites pass with zero discrepancies across statement syntax structures.
+- Static analysis confirms all statement formatters invoke the centralized write and format methods without manual buffer manipulations.
+
+<enforcement>
+Claude Code MUST NOT skip or defer verification.
+- Verified by: Continuous integration automated test suites validating formatter output against expected syntax snapshots.
+- Verified by: Static analysis and build checks ensuring conformance to statement formatting contracts.
+- Verified by: Peer code review verifying adherence to library formatting contracts for all new statement structures.
+- Violation handling: Pull requests introducing direct string concatenation or bypassing formatter write methods are blocked by continuous integration.
+- Violation handling: Unformatted or divergent statement outputs trigger automated build failures until aligned with formatter contracts.
+- Exception process: Exceptions must be submitted via an architecture review request detailing why standard formatter contracts cannot accommodate the syntax construct.
+- Exception process: Temporary allowances require an approved mitigation plan and scheduled alignment with the unified formatter interface.
+</enforcement>

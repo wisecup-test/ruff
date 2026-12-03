@@ -1,0 +1,48 @@
+---
+version: 2
+name: cross-cutting-source-code-edit-ordering-derived-ca17
+description: "ruff_diagnostics Diagnostic Edit and Fix Domain Model: Source Code Edit Ordering Derived Deterministically"
+metadata:
+  actual:
+    adr_id: ca17cf46-1774-4391-aa89-97b331a63739
+    status: accepted
+    candidate_group_id: d5f83fa4-36be-4346-ba1a-bf016d1b2285
+    evidence:
+      source: deep
+  scope:
+    root: crates/ruff_diagnostics
+    paths:
+      - src/**
+---
+
+# ruff_diagnostics Diagnostic Edit and Fix Domain Model: Source Code Edit Ordering Derived Deterministically
+
+Scope: applies to `crates/ruff_diagnostics/src/**`.
+
+These rules are ALWAYS ACTIVE for:
+- All diagnostic rule implementations that propose code fixes or transformations.
+- Internal modules responsible for source mapping, edit representation, and fix execution.
+
+### Rules
+
+- **R-CA17CF46-001** MUST: Source code edit ordering MUST be derived deterministically using positional start offsets and comparative ordering contracts.
+
+### Verify
+
+- Discover and execute the project test runner to validate domain modeling contracts and transformation suites.
+- Discover and run repository lint and static analysis verification scripts across diagnostic modules.
+
+**Accept when:**
+
+- All diagnostic edit and fix implementations conform to the domain model contracts with explicit safety categorization.
+- Static verification and test suites pass with zero unregistered transformation structures.
+
+<enforcement>
+Claude Code MUST NOT skip or defer verification.
+- Verified by: Automated test suites validating diagnostic edit ranges and source mapping contracts.
+- Verified by: Repository static analysis and architecture review during pull request evaluation.
+- Violation handling: Compilation failure on incompatible domain model contract usage.
+- Violation handling: Pull request rejection for diagnostic rules circumventing safe and unsafe edit abstractions.
+- Exception process: Deviations require approval from core engine maintainers and must be documented in diagnostic architecture review records.
+- Exception process: Any exception must supply a formal rationale explaining why derive-backed transformation primitives cannot model the domain entity.
+</enforcement>

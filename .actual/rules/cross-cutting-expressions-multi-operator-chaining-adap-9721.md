@@ -1,0 +1,50 @@
+---
+version: 2
+name: cross-cutting-expressions-multi-operator-chaining-adap-9721
+description: "BinaryLike Module Adoption for Binary-Form Expression Formatting: Expressions Multi Operator Chaining Adapt Custom"
+metadata:
+  actual:
+    adr_id: 97211bac-174f-45e5-91d3-7b8e855a7f37
+    status: accepted
+    candidate_group_id: e05633a5-ba9e-4a56-af86-9aea868b23b8
+    evidence:
+      source: deep
+  scope:
+    root: crates/ruff_python_formatter
+    paths:
+      - src/expression/**
+---
+
+# BinaryLike Module Adoption for Binary-Form Expression Formatting: Expressions Multi Operator Chaining Adapt Custom
+
+Scope: applies to `crates/ruff_python_formatter/src/expression/**`.
+
+These rules are ALWAYS ACTIVE for:
+- Expression formatting modules handling binary operations, boolean expressions, and comparison operations.
+- Abstract syntax tree nodes with dual-operand or chained-operand visual representations.
+
+### Rules
+
+- **R-97211BAC-001** MAY: Expressions with multi-operator chaining MAY adapt custom operator formatting helpers while routing operand splitting through the BinaryLike interface.
+
+### Verify
+
+- Discover the repository build and test runner script from the project root and execute the test suite for expression formatting modules.
+- Execute the repository linter and format validation check to verify conformity with structural conventions.
+- Run repository snapshot test suites to ensure layout stability across all formatted expression variants.
+
+**Accept when:**
+
+- All expression formatting tests covering binary, boolean, and comparison operations pass without error.
+- Snapshot test outputs match expected formatted code without regression in line wrapping or operator alignment.
+- No duplicate line-wrapping algorithms exist in expression formatters implementing binary-like syntax.
+
+<enforcement>
+Claude Code MUST NOT skip or defer verification.
+- Verified by: Continuous integration test suites and snapshot verification workflows.
+- Verified by: Architectural peer review of all pull requests altering expression formatting modules.
+- Violation handling: Pull requests introducing bespoke binary expression layout logic without using BinaryLike will be blocked.
+- Violation handling: Code review comments will require refactoring to conform to the shared BinaryLike abstraction.
+- Exception process: Exceptions require architectural review demonstrating that an expression layout cannot be expressed via BinaryLike.
+- Exception process: Approved exceptions must be documented in the relevant formatting module with explicit rationale.
+</enforcement>

@@ -1,3 +1,9 @@
+<!-- actual-ai:adr-governance:start -->
+This project's ADRs are managed in Actual AI and synced into `.actual/rules/`.
+
+Install the Actual.AI Plugin for ADR checks on plans and changes in Claude Code: `/plugin marketplace add actual-software/actual-plugin`, then `/plugin install actual@actual-ai` ([setup guide](https://docs.actual.ai/quickstart)).
+<!-- actual-ai:adr-governance:end -->
+
 # Ruff Repository
 
 This repository contains both Ruff (a Python linter and formatter) and ty (a Python type checker). The crates follow a naming convention: `ruff_*` for Ruff-specific code and `ty_*` for ty-specific code. ty reuses several Ruff crates, including the Python parser (`ruff_python_parser`) and AST definitions (`ruff_python_ast`).
